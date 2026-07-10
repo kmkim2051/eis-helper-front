@@ -26,3 +26,19 @@
     - API 계약 변경 시 api-contract.md + TypeScript 타입 + API client를 한 세트로 갱신 (문서만 고치는 것 금지)
 - 검증: npm run build 통과
 - 남은 것: backend TODO의 CORS 항목은 불필요해져 배포 라우팅 결정 노트로 교체
+
+## 2026-07-10 MVP 핵심 루프 구현 (backend Phase 1 범위 전체)
+- 변경:
+    - src/api 신규 — types.ts(api-contract.md와 1:1 대응), client.ts(fetch 래퍼 + ApiError, RFC 7807 파싱), eisApi.ts(getProblems/getProblem/submitAnswer)
+    - src/pages 신규 — ProblemListPage(목록), ProblemSolvePage(본문+답안 제출), ScoringResultView(예상 점수/키워드/추천 답안)
+    - App.tsx 라우팅( / , /problems/:id , 404) + react-router-dom 도입, main.tsx BrowserRouter
+    - index.css 전면 재작성(경량 커스텀 CSS), Vite 템플릿 데모(App.css/assets/icons) 제거, index.html title·lang 정리, package name 수정
+- 결정:
+    - react-router-dom 도입 — URL 기반 라우팅이라야 Nginx SPA fallback 구조(system-architecture.md)와 대응되고 새로고침/공유가 동작
+    - 채점 결과는 별도 페이지가 아닌 풀이 페이지 내 상태로 표시 (TODO 계획대로), "다시 풀기"로 초기화
+    - CSS 프레임워크 미도입 — 화면 2개 규모에 의존성 불필요, 경량 커스텀 CSS로 시작
+    - 네트워크 실패(fetch 예외)는 ApiError(status 0)로 통일 — 화면은 ApiError.message만 노출하면 됨
+    - 점수 표기는 "채점 기준 기반 예상 점수" + footer 고지 (확정 표현 금지 원칙 적용)
+    - 로컬 127.0.0.1:8080이 다른 프로세스에 선점되어 backend를 18080으로 기동 — 설계해둔 escape hatch(.env.development.local의 VITE_PROXY_TARGET=http://localhost:18080, git 미추적) 사용
+- 검증: npm run build(tsc 포함)·oxlint 통과. backend(18080)+vite dev 동시 기동 후 proxy 경유 E2E — 목록 3문제, SPA fallback, CSRF 문제 제출(2/5점, matched 2개), 404 ProblemDetail 응답 확인
+- 남은 것: CI 구축, 이력/분석 화면(backend Phase 4 이후)
