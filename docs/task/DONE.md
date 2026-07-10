@@ -51,3 +51,13 @@
     - 브랜치 전략은 backend와 동일: dev → main + v* 태그 (prd 브랜치 없음, backend DONE 참고)
 - 검증: YAML 파싱 검증 — 실제 green은 push 후 확인
 - 남은 것: push 후 green 확인, main 브랜치 보호 설정(직접)
+
+## 2026-07-10 ci-guideline.md 작성 (CI 외부 피드백 중 front 해당분 반영)
+- 변경: docs/product/ci-guideline.md 신규, TODO에 CI 개선 2건 등록
+- 결정:
+    - front 적용 항목: 빌드 1회·동일 dist 배포(CD 재빌드 금지), artifact 이름 SHA 포함, permissions: contents: read, CD 시 main concurrency 취소 분리
+    - backend 전용 항목(MariaDB 버전, ci 프로파일, plain jar)은 제외 — 독립 문서라 backend 문서 참조 없이 자기완결로 작성
+    - paths-ignore는 required check pending 함정 문서화 후 조건부 보류 (backend와 동일 결론)
+    - 테스트 단계(vitest)는 테스트 코드 자체가 없어 화면 로직 증가 시점에 도입 예정으로 기록
+- 검증: 문서 작업
+- 남은 것: main 브랜치 보호 설정(직접), CI 개선 2건 적용
