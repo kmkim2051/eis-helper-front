@@ -4,7 +4,7 @@
 
 ## 대기
 
-- [ ] CI 구축 — GitHub Actions로 push/PR 시 lint + tsc + build (backend 배포 마일스톤과 연동)
+- [ ] CI green 확인 — workflow push 후 첫 실행 확인, main 브랜치 보호(PR 필수 + required check) 설정
 - [ ] 풀이 이력 화면 — backend Phase 4(GET /api/answers/history) 구현 이후 착수
 - [ ] 취약점 분석 화면 — backend Phase 4(GET /api/analysis/weakness) 구현 이후 착수
 

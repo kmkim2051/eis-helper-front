@@ -42,3 +42,12 @@
     - 로컬 127.0.0.1:8080이 다른 프로세스에 선점되어 backend를 18080으로 기동 — 설계해둔 escape hatch(.env.development.local의 VITE_PROXY_TARGET=http://localhost:18080, git 미추적) 사용
 - 검증: npm run build(tsc 포함)·oxlint 통과. backend(18080)+vite dev 동시 기동 후 proxy 경유 E2E — 목록 3문제, SPA fallback, CSRF 문제 제출(2/5점, matched 2개), 404 ProblemDetail 응답 확인
 - 남은 것: CI 구축, 이력/분석 화면(backend Phase 4 이후)
+
+## 2026-07-10 CI 구축
+- 변경: .github/workflows/ci.yml 신규 — dev/main push + PR 시 npm ci → lint(oxlint) → build(tsc -b 포함). docs/product/ci-design.md 설계서 작성
+- 결정:
+    - 시크릿·빌드타임 env 불필요 (상대 경로 /api 설계 덕분)
+    - main push 시 dist/를 배포 후보 artifact로 보관(14일) — 추후 CD에서 EC2 배치에 사용
+    - 브랜치 전략은 backend와 동일: dev → main + v* 태그 (prd 브랜치 없음, backend DONE 참고)
+- 검증: YAML 파싱 검증 — 실제 green은 push 후 확인
+- 남은 것: push 후 green 확인, main 브랜치 보호 설정(직접)
