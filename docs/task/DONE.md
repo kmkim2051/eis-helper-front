@@ -61,3 +61,8 @@
     - 테스트 단계(vitest)는 테스트 코드 자체가 없어 화면 로직 증가 시점에 도입 예정으로 기록
 - 검증: 문서 작업
 - 남은 것: main 브랜치 보호 설정(직접), CI 개선 2건 적용
+
+## 2026-07-10 CI 개선 2건 적용 (ci-guideline.md §2)
+- 변경: workflow에 permissions: contents: read 명시, main push artifact 이름에 SHA 포함(eis-helper-front-dist-<sha>)
+- 검증: YAML 파싱 검증
+- 남은 것: 브랜치 보호 설정(직접)

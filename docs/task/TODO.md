@@ -5,7 +5,6 @@
 ## 대기
 
 - [ ] main 브랜치 보호 설정 — PR 필수 + required check(ci), GitHub 저장소 설정 (dev push CI green 확인 완료)
-- [ ] CI 개선 2건 적용 (ci-guideline.md §2) — workflow permissions: contents: read, artifact 이름에 SHA 포함
 - [ ] 풀이 이력 화면 — backend Phase 4(GET /api/answers/history) 구현 이후 착수
 - [ ] 취약점 분석 화면 — backend Phase 4(GET /api/analysis/weakness) 구현 이후 착수
 
