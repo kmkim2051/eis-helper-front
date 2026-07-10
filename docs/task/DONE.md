@@ -66,3 +66,7 @@
 - 변경: workflow에 permissions: contents: read 명시, main push artifact 이름에 SHA 포함(eis-helper-front-dist-<sha>)
 - 검증: YAML 파싱 검증
 - 남은 것: 브랜치 보호 설정(직접)
+
+## 2026-07-10 브랜치 보호(ruleset) 설정 및 첫 dev→main merge (사용자 직접)
+- 변경: GitHub ruleset — main에 PR 필수 + required check(ci). 첫 dev→main PR merge로 main 동기화
+- 검증: required check 하에 merge 성공, main push로 dist artifact 첫 생성
